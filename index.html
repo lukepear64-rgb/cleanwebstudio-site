@@ -3,209 +3,340 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clean Web Studio</title>
-<meta name="description" content="Websites for local businesses. I build your website first and show it to you free; you only pay if you want it. One-time $300 (€300 in Malta), changes included.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--green:#00463c;--deep:#00332c;--lime:#e6f5c8;--coral:#ff6f59;--ink:#0d1f1b;--muted:#4c5f5a;--line:#dfe8e2;--paper:#ffffff;--soft:#f3f8ef}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em}
-h3{font-size:20px;line-height:1.2}
-p{margin:0}
-a{color:inherit}
-img{max-width:100%;display:block}
-.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--coral);color:#1a0d0a;font-weight:600;text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
-
-nav{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
-nav .brand{font:700 20px "Inter Tight",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-nav .brand i{width:26px;height:26px;border-radius:8px;background:var(--lime);display:grid;place-items:center;color:var(--green);font-style:normal;font-size:15px}
-nav .links{display:flex;gap:26px;align-items:center}
-nav .links a{text-decoration:none;opacity:.85;font-weight:500}
-nav .links a:hover{opacity:1}
-nav .btn{min-height:42px;padding:0 18px}
-
-.hero{background:var(--green);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end}
-.hero .copy{padding-bottom:clamp(48px,7vw,96px)}
-.hero h1{color:#fff}
-.hero h1 span{color:var(--lime)}
-.hero .lead{margin-top:22px;font-size:19px;color:#d4e8df;max-width:34em}
-.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15)}
-.facts b{display:block;font:700 28px "Inter Tight",sans-serif;color:var(--lime)}
-.facts span{font-size:14px;color:#b9d4c9}
-
-/* phone + laptop showing a sample site */
-.show{position:relative;height:clamp(360px,42vw,520px)}
-.laptop{position:absolute;left:0;right:8%;bottom:0;height:86%;background:#0b1513;border-radius:18px 18px 0 0;padding:12px 12px 0;box-shadow:0 -20px 60px rgba(0,0,0,.25)}
-.laptop .screen{height:100%;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;position:relative}
-.laptop .bar{height:22px;background:#eef1ee;display:flex;align-items:center;gap:6px;padding:0 10px}
-.laptop .bar i{width:8px;height:8px;border-radius:50%;background:#cbd3cf}
-.laptop img{width:100%;height:calc(100% - 22px);object-fit:cover;object-position:top}
-.phone{position:absolute;right:0;bottom:-30px;width:34%;aspect-ratio:9/18.5;background:#0b1513;border-radius:30px;padding:9px;box-shadow:-20px 20px 50px rgba(0,0,0,.35)}
-.phone .screen{height:100%;border-radius:22px;overflow:hidden;background:#fff}
-.phone img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:-14px;top:18%;background:var(--lime);color:var(--green);font-weight:600;font-size:14px;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-
-.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.intro p{color:var(--muted);max-width:32em;font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-.step{background:var(--soft);border-radius:20px;padding:28px}
-.step .n{width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font:700 18px "Inter Tight",sans-serif;margin-bottom:22px}
-.step p{color:var(--muted);margin-top:10px}
-
-.work{background:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,70,60,.12)}
-.card img{aspect-ratio:3/2;object-fit:cover;width:100%}
-.card div{padding:20px 22px 24px}
-.card small{color:var(--muted)}
-.card .go{display:inline-block;margin-top:12px;font-weight:600;color:var(--green)}
-.note{margin-top:18px;font-size:14px;color:var(--muted)}
-
-.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}
-.inc div{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
-.inc svg{flex:none;width:26px;height:26px;color:var(--green)}
-.inc p{color:var(--muted);font-size:15px;margin-top:4px}
-
-.price{background:var(--green);color:#fff}
-.price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.price p{color:#cfe3da;font-size:18px;margin-top:18px;max-width:30em}
-.tickets{display:grid;gap:16px}
-.ticket{background:#fff;color:var(--ink);border-radius:20px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.ticket b{font:700 clamp(40px,5vw,56px) "Inter Tight",sans-serif;color:var(--green);line-height:1}
-.ticket span{color:var(--muted)}
-.ticket.mt{background:var(--lime)}
-
-.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.contact p{color:var(--muted);font-size:18px;margin-top:16px;max-width:30em}
-.mail{background:var(--soft);border-radius:24px;padding:32px}
-.mail small{color:var(--muted)}
-.mail a.addr{display:block;font:700 clamp(22px,2.6vw,30px) "Inter Tight",sans-serif;color:var(--green);margin:6px 0 22px;word-break:break-all;text-decoration:none}
-footer{background:var(--deep);color:#a9c7bc;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media(max-width:900px){
-  nav .links a.l{display:none}
-  .hero .wrap,.price .wrap,.contact .wrap{grid-template-columns:1fr}
-  .hero .copy{padding-bottom:0}
-  .show{height:400px;margin-bottom:-1px}
-  .steps,.cards,.inc{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Clean Web Studio · Websites for small businesses, see yours before you pay</title>
+<meta name="description" content="Tailored websites for small businesses in the US and Malta. I build your website first and show it to you. One-time $300 (US) or €250 (Malta), no monthly fees.">
+<link rel="canonical" href="https://cleanwebstudio.com/">
+<meta name="theme-color" content="#111418">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clean Web Studio">
+<meta property="og:title" content="Clean Web Studio · Websites for small businesses, see yours before you pay">
+<meta property="og:description" content="Tailored websites for small businesses in the US and Malta. I build your website first and show it to you. One-time $300 (US) or €250 (Malta), no monthly fees.">
+<meta property="og:url" content="https://cleanwebstudio.com/">
+<meta property="og:image" content="https://cleanwebstudio.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/home.css">
+<script src="js/intro.js"></script>
+<script src="js/site.js" defer></script><script src="js/fx.js" defer></script><script src="js/live.js" defer></script>
 </head>
-<body>
-
-<nav>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><i>✓</i>Clean Web Studio</a>
-    <div class="links">
-      <a class="l" href="#how">How it works</a>
-      <a class="l" href="#work">Sample designs</a>
-      <a class="l" href="#price">Price</a>
-      <a class="btn" href="mailto:luke@cleanwebstudio.com?subject=Website">Email Luke</a>
-    </div>
-  </div>
-</nav>
-
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div class="copy">
-      <h1>Your website, built <span>before you pay a cent.</span></h1>
-      <p class="lead">I'm Luke, a web designer for local businesses. I make your website first and show it to you for free. If you like it, it's yours, with any changes you want.</p>
-      <div class="row">
-        <a class="btn" href="mailto:luke@cleanwebstudio.com?subject=I'd like a website">Get my free preview</a>
-        <a class="btn ghost" href="#work">See sample designs</a>
-      </div>
-      <div class="facts">
-        <div><b>$300</b><span>one-time, €300 in Malta</span></div>
-        <div><b>Free</b><span>preview before you decide</span></div>
-        <div><b>Included</b><span>any changes you want</span></div>
-      </div>
-    </div>
-    <div class="show" aria-hidden="true">
-      <div class="laptop"><div class="screen"><div class="bar"><i></i><i></i><i></i></div>
-        <img src="https://images.unsplash.com/photo-1677497298511-8ba4ad153d8c?w=1200&q=75&fm=jpg&fit=crop&h=800" alt=""></div></div>
-      <div class="phone"><div class="screen"><img src="https://images.unsplash.com/photo-1639696194673-67b86204b885?w=500&q=75&fm=jpg&fit=crop&h=1000" alt=""></div></div>
-      <div class="tag">Works on every phone</div>
+    <a class="logo" href="#top" aria-label="Clean Web Studio, home"><svg viewBox="0 0 46 46" aria-hidden="true" focusable="false"><rect x="2" y="5" width="42" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="2" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="3.5"/><circle cx="10" cy="10.5" r="3" fill="#8ec5ff" stroke="currentColor" stroke-width="1.2"/></svg><span><b>clean</b>web studio</span></a>
+    <div class="right">
+      <nav aria-label="Main">
+        <ul class="menu" id="menu">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#work">Examples</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <a class="btn cta" href="#contact">Get my preview</a>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+      </button>
     </div>
   </div>
 </header>
 
-<section class="band" id="how">
+<div id="intro" aria-hidden="true">
+  <div class="half top-h"></div><div class="half bot-h"></div>
+  <div class="intro-in">
+    <div class="intro-logo">
+      <svg class="intro-mark" viewBox="0 0 46 46"><rect class="d1" x="2" y="5" width="42" height="36" rx="7" pathLength="1"/><line class="d2" x1="2" y1="16" x2="44" y2="16" pathLength="1"/><circle class="d3" cx="10" cy="10.5" r="3"/></svg>
+      <div class="intro-word"><span><b>clean</b>web studio</span></div>
+    </div>
+    <div class="intro-load"><i></i></div>
+    <p class="intro-line"><span>Building your preview</span></p>
+  </div>
+</div>
+
+<main id="main">
+<section class="xhero" id="top" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="intro"><h2>How it works</h2><p>No forms, no meetings, no paying up front. You see the finished website first.</p></div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>I build your preview</h3><p>A complete website for your business, with your name, services, hours, map and contact buttons.</p></div>
-      <div class="step"><div class="n">2</div><h3>You take a look</h3><p>Open it on your phone or computer. Tell me anything you'd like changed: text, photos, colours.</p></div>
-      <div class="step"><div class="n">3</div><h3>Keep it if you like it</h3><p>A one-time $300 (€300 in Malta) and it's yours. Don't like it? You owe nothing.</p></div>
+    <div class="xcopy">
+      <p class="eyebrow rv">Websites for small businesses in the US &amp; Malta</p>
+      <h1 id="hero-title" class="split">Your website, <em>finished</em> before you pay.</h1>
+      <p class="lead rv">I design a website around your business and send you a private link to try it. Love it? It's yours for one fixed price. Not for you? You owe nothing.</p>
+      <div class="actions rv">
+        <a class="btn magnet" href="#contact">Get my free preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn line magnet" href="#work">See the work</a>
+      </div>
+      <ul class="promise rv">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No payment up front</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One-time price</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No monthly fees</li>
+      </ul>
+    </div>
+    <div class="live rv">
+      <div class="tabs" role="tablist" aria-label="Example websites">
+        <button type="button" role="tab" aria-selected="true" data-site="harbor-light-bakery" data-name="Harbor Light Bakery">Bakery</button>
+        <button type="button" role="tab" aria-selected="false" data-site="northside-auto-care" data-name="Northside Auto Care">Garage</button>
+        <button type="button" role="tab" aria-selected="false" data-site="willow-fern-florist" data-name="Willow &amp; Fern">Florist</button>
+      </div>
+      <div class="device">
+        <div class="laptop">
+          <div class="lbar"><i></i><i></i><i></i><span class="lurl">Harbor Light Bakery · live preview</span></div>
+          <div class="screen" data-w="1280">
+            <img class="still" src="img/harbor-light-bakery-1200.webp" width="1200" height="750" alt="Harbor Light Bakery example website">
+            <iframe title="Live example website: Harbor Light Bakery" src="samples/harbor-light-bakery.html" loading="eager" tabindex="0"></iframe>
+          </div>
+        </div>
+        <div class="mobile">
+          <div class="screen" data-w="390">
+            <img class="still" src="img/harbor-light-bakery-phone.webp" width="300" height="615" alt="">
+            <iframe title="Live example website on a phone" src="samples/harbor-light-bakery.html" loading="lazy" tabindex="-1"></iframe>
+          </div>
+        </div>
+      </div>
+      <p class="live-hint"><i></i>These are real, working websites. Scroll and click inside.</p>
     </div>
   </div>
 </section>
 
-<section class="band work" id="work">
+<section class="band xsteps" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="intro"><h2>Sample designs</h2><p>Every business gets its own colours, fonts, photos and wording. Tap one to see the full site.</p></div>
-    <div class="cards">
-      <a class="card" href="samples/harbor-light-bakery.html"><img src="https://images.unsplash.com/photo-1677497298511-8ba4ad153d8c?w=900&q=75&fm=jpg&fit=crop&h=600" alt="Bakery website sample" loading="lazy"><div><h3>Harbor Light Bakery</h3><small>Bakery</small><br><span class="go">View the site →</span></div></a>
-      <a class="card" href="samples/northside-auto-care.html"><img src="https://images.unsplash.com/photo-1786408115249-3837552a011f?w=900&q=75&fm=jpg&fit=crop&h=600" alt="Auto repair website sample" loading="lazy"><div><h3>Northside Auto Care</h3><small>Auto repair shop</small><br><span class="go">View the site →</span></div></a>
-      <a class="card" href="samples/willow-fern-florist.html"><img src="https://images.unsplash.com/photo-1639696194673-67b86204b885?w=900&q=75&fm=jpg&fit=crop&h=600" alt="Florist website sample" loading="lazy"><div><h3>Willow &amp; Fern Florist</h3><small>Florist</small><br><span class="go">View the site →</span></div></a>
+    <div class="head rv">
+      <div><p class="eyebrow">How it works</p><h2 id="how-title">Four steps. <em>All by email.</em></h2></div>
+      <p class="lead">No meetings, no forms, no payment until you're sure. You can stop at any point.</p>
     </div>
-    <p class="note">These are made-up businesses with sample details, built to show the style.</p>
+    <ol class="steps">
+      <li class="rv tilt"><span class="num">1</span><h3>Tell me about your business</h3><p>Your business name and town are enough to start. Add photos, a logo or a menu if you have them.</p></li>
+      <li class="rv tilt"><span class="num">2</span><h3>I build your preview</h3><p>A complete website with your services, hours, location and contact buttons, on a private link.</p></li>
+      <li class="rv tilt"><span class="num">3</span><h3>You review it</h3><p>Open it on your phone. Tell me what to change, and I'll update it until it feels right.</p></li>
+      <li class="rv tilt"><span class="num">4</span><h3>Pay once, go live</h3><p>Happy with it? Pay the one-time price and I publish it. Not for you? You owe nothing.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="band" id="included">
+<section class="band work2" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="intro"><h2>What your website includes</h2><p>Everything a customer looks for before they call or visit.</p></div>
-    <div class="inc">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><h3>Made for phones</h3><p>Looks right on phones, tablets and computers.</p></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><h3>Tap to call or email</h3><p>Customers reach you in one tap.</p></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><h3>Map and directions</h3><p>Your address on a map, so people find you.</p></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><h3>Opening hours</h3><p>Clear hours, right where people look.</p></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/></svg><span><h3>Photos that fit</h3><p>Pictures that match what you actually do.</p></span></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><h3>Your changes</h3><p>Any changes you want are included in the price.</p></span></div>
+    <div class="head rv">
+      <div><p class="eyebrow">The work</p><h2 id="work-title">Every site is built for <em>its</em> business.</h2></div>
+      <p class="lead">Three example websites for made-up businesses. Open any of them and try it, on a computer or a phone.</p>
+    </div>
+    <div class="stack">
+      <article class="scard spot" aria-labelledby="sc-harbor-light-bakery">
+        <div class="scard-media">
+          <img class="sd" src="img/harbor-light-bakery-1200.webp" srcset="img/harbor-light-bakery-640.webp 640w, img/harbor-light-bakery-1200.webp 1200w" sizes="(max-width:900px) 92vw, 620px" width="1200" height="750" alt="Homepage of the Harbor Light Bakery example website" loading="lazy" decoding="async">
+          <img class="sp" src="img/harbor-light-bakery-phone.webp" width="300" height="615" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="scard-body">
+          <span class="tag">Bakery &amp; café</span>
+          <h3 id="sc-harbor-light-bakery">Harbor Light Bakery</h3>
+          <p>Warm and appetising: today's bakes and prices up front, opening hours highlighted for today, and an order-ahead form.</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Menu with prices</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Today's hours highlighted</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Order-ahead form</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tap-to-call button</li></ul>
+          <div class="sbtns">
+            <a class="btn" href="samples/harbor-light-bakery.html" data-open="harbor-light-bakery" data-name="Harbor Light Bakery">Open live preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn line" href="samples/harbor-light-bakery.html" target="_blank" rel="noopener">New tab</a>
+          </div>
+        </div>
+      </article>
+      <article class="scard spot" aria-labelledby="sc-northside-auto-care">
+        <div class="scard-media">
+          <img class="sd" src="img/northside-auto-care-1200.webp" srcset="img/northside-auto-care-640.webp 640w, img/northside-auto-care-1200.webp 1200w" sizes="(max-width:900px) 92vw, 620px" width="1200" height="750" alt="Homepage of the Northside Auto Care example website" loading="lazy" decoding="async">
+          <img class="sp" src="img/northside-auto-care-phone.webp" width="300" height="615" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="scard-body">
+          <span class="tag">Auto repair shop</span>
+          <h3 id="sc-northside-auto-care">Northside Auto Care</h3>
+          <p>Bold and direct: clear service prices, the phone number always one tap away, and a simple booking form.</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Service price list</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Call button on every screen</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Booking form</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Map and directions</li></ul>
+          <div class="sbtns">
+            <a class="btn" href="samples/northside-auto-care.html" data-open="northside-auto-care" data-name="Northside Auto Care">Open live preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn line" href="samples/northside-auto-care.html" target="_blank" rel="noopener">New tab</a>
+          </div>
+        </div>
+      </article>
+      <article class="scard spot" aria-labelledby="sc-willow-fern-florist">
+        <div class="scard-media">
+          <img class="sd" src="img/willow-fern-florist-1200.webp" srcset="img/willow-fern-florist-640.webp 640w, img/willow-fern-florist-1200.webp 1200w" sizes="(max-width:900px) 92vw, 620px" width="1200" height="750" alt="Homepage of the Willow &amp; Fern example website" loading="lazy" decoding="async">
+          <img class="sp" src="img/willow-fern-florist-phone.webp" width="300" height="615" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="scard-body">
+          <span class="tag">Florist</span>
+          <h3 id="sc-willow-fern-florist">Willow &amp; Fern</h3>
+          <p>Soft and elegant: bouquets with starting prices, delivery details, and an easy way to send an order.</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bouquets with prices</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Same-day delivery info</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Order form with consent</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Privacy note built in</li></ul>
+          <div class="sbtns">
+            <a class="btn" href="samples/willow-fern-florist.html" data-open="willow-fern-florist" data-name="Willow &amp; Fern">Open live preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn line" href="samples/willow-fern-florist.html" target="_blank" rel="noopener">New tab</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="band price" id="price">
+<dialog id="live" aria-labelledby="live-title">
+  <div class="dlg-bar">
+    <b id="live-title">Live preview</b>
+    <div class="seg" role="group" aria-label="Screen size">
+      <button type="button" data-mode="desk" aria-pressed="true">Computer</button>
+      <button type="button" data-mode="phone" aria-pressed="false">Phone</button>
+    </div>
+    <a class="newtab" href="#" target="_blank" rel="noopener">New tab</a>
+    <button type="button" class="close" aria-label="Close preview">&times;</button>
+  </div>
+  <div class="dlg-body"><iframe title="Live example website" src="about:blank"></iframe></div>
+</dialog>
+
+<section class="band" id="included" aria-labelledby="inc-title">
   <div class="wrap">
-    <div><h2>One price. No surprises.</h2><p>You only pay once you've seen your website and you're happy with it.</p></div>
-    <div class="tickets">
-      <div class="ticket"><span>United States</span><b>$300</b></div>
-      <div class="ticket mt"><span>Malta</span><b>€300</b></div>
+    <div class="head rv">
+      <div><p class="eyebrow">What's included</p><h2 id="inc-title">Everything a customer <em>looks for.</em></h2></div>
+      <p class="lead">A clear, professional website that answers people's questions and makes it easy to get in touch.</p>
+    </div>
+    <ul class="inc">
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><h3>Built for phones first</h3><p>Most visitors will find you on a phone. Your site reads well and loads quickly on any screen.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><h3>Tap to call, email or message</h3><p>Clear buttons so customers can reach you in one tap.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><h3>Hours, address and map</h3><p>The details people look for first, where they expect them.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><div><h3>Your services, in plain words</h3><p>Written around what you actually offer. You check every word before it goes live.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.4 8.4 8 9 4.6-.6 8-4.4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Privacy, terms and cookie pages</h3><p>The policy pages a business site needs, with consent on any contact form.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg><div><h3>Accessibility basics</h3><p>Readable contrast, image descriptions, clear labels and full keyboard use.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><h3>Fast and secure</h3><p>Lightweight pages served over HTTPS, with no heavy plugins to keep updated.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><div><h3>Ready for Google</h3><p>Proper page titles, descriptions and structure so search engines understand your business.</p></div></li>
+<li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><div><h3>Your changes before launch</h3><p>Ask for changes to text, photos or colours until you're happy with it.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band xprice" id="pricing" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="eyebrow">Pricing</p><h2 id="price-title">One price. <em>Paid once.</em></h2></div>
+      <p class="lead">You only pay after you've seen your website and decided you want it.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan rv spot">
+        <span class="tag">Website, ready to publish</span>
+        <div class="amounts">
+          <div><b>$300</b><span>United States</span></div>
+          <div><b>€250</b><span>Malta</span></div>
+        </div>
+        <p class="once">One-time payment. No monthly fees, no contract.</p>
+        <ul class="ticks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A website designed for your business, on every screen size</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your changes before launch</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Privacy, terms and cookie pages, plus consent on forms</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Accessibility and speed basics built in</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Published online, with free hosting</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Help connecting your own domain name</span></li>
+        </ul>
+        <a class="btn magnet" href="#contact">Get my free preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="side">
+        <div class="box rv spot"><h3>Not sure yet?</h3><p>That's what the preview is for. Look at it, share it with your team, take your time. There's no obligation.</p></div>
+        <div class="box rv spot"><h3>Good to know</h3>
+          <ul>
+            <li>A domain name (yourbusiness.com) is optional and billed yearly by the registrar, not by me.</li>
+            <li>Later changes: small ones are simple; for bigger ones I'll quote first.</li>
+            <li>Refunds are covered in the <a href="refunds.html">refund policy</a>.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band contact" id="contact">
+<section class="band about" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <div><h2>Want to see yours?</h2><p>Send me your business name and town. I'll build your preview and email you the link.</p></div>
-    <div class="mail">
-      <small>Email</small>
-      <a class="addr" href="mailto:luke@cleanwebstudio.com?subject=I'd like a website">luke@cleanwebstudio.com</a>
-      <a class="btn" href="mailto:luke@cleanwebstudio.com?subject=I'd like a website">Get my free preview</a>
+    <div class="mark rv" aria-hidden="true"><svg viewBox="0 0 46 46" aria-hidden="true" focusable="false"><rect x="2" y="5" width="42" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="2" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="3.5"/><circle cx="10" cy="10.5" r="3" fill="#8ec5ff" stroke="currentColor" stroke-width="1.2"/></svg></div>
+    <div class="rv">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">Hi, I'm <em>Luke.</em></h2>
+      <div class="text">
+        <p>Clean Web Studio is me, Luke Peyre. I make websites for small businesses in the United States and Malta: bakeries, garages, salons, florists, trades and shops.</p>
+        <p>Plenty of good local businesses still have no website, or one that's hard to use on a phone. I think the fair way to fix that is to show you the finished result first, so you can decide with no risk.</p>
+        <p>You deal with me directly, by email, from the first message to the day your site goes live.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="band" style="padding-block:28px">
-  <div class="wrap"><span>© 2026 Clean Web Studio · Luke Peyre</span><span>Photos: Unsplash</span></div>
+<section class="band faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <p class="eyebrow rv">Questions</p>
+    <h2 id="faq-title" class="rv">Questions, <em>answered.</em></h2>
+<details><summary>Do I really pay nothing until I've seen my website?</summary><div class="a"><p>Yes. I build a preview first and send you a private link. You only pay if you decide you want it. If you don't, you owe nothing, and I'll remove the preview whenever you ask.</p></div></details>
+<details><summary>What does the price include?</summary><div class="a"><p>One website for your business, your changes before launch, the privacy, terms and cookie pages, and publishing it online. It's a one-time payment of $300 for US businesses or €250 for businesses in Malta. There is no monthly fee from me.</p></div></details>
+<details><summary>Are there any other costs?</summary><div class="a"><p>Only if you want your own web address (like yourbusiness.com). Domain names are registered in your name with a registrar of your choice, who charges a small yearly fee directly. I'll help you set it up. Hosting the website itself is free, so there's nothing monthly to pay.</p></div></details>
+<details><summary>Who owns the website?</summary><div class="a"><p>You do. Once it's paid for, the website and its files are yours, and I'll send you a copy if you ask.</p></div></details>
+<details><summary>How do I pay?</summary><div class="a"><p>When you're happy with the preview, I send you an invoice by email with the payment options. Nothing is charged automatically.</p></div></details>
+<details><summary>How long does it take?</summary><div class="a"><p>It depends on what you need, so I'll tell you a date before I start.</p></div></details>
+<details><summary>Can I update the website later?</summary><div class="a"><p>Yes. Email me what you'd like changed. If a change takes real work, I'll tell you the price before doing anything, so there are no surprises.</p></div></details>
+<details><summary>What do you need from me?</summary><div class="a"><p>Just your business name and town to start. If you have a logo, photos, a menu or a price list, send them over and I'll use them. If not, I use suitable licensed stock photos that you can swap later.</p></div></details>
+<details><summary>Can you do online booking or an online shop?</summary><div class="a"><p>Tell me what you need and I'll tell you honestly whether I can do it well, and what it would cost, before you commit to anything.</p></div></details>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Free preview</p>
+      <h2 id="contact-title">Want to see <em>yours?</em></h2>
+      <p class="lead">Send me your business name and town. I'll build a preview and email you a private link. No payment details needed.</p>
+      <div class="direct">Prefer to write yourself?<br><a href="mailto:luke@cleanwebstudio.com?subject=Website%20preview">luke@cleanwebstudio.com</a></div>
+    </div>
+    <form id="preview-form" class="rv" action="mailto:luke@cleanwebstudio.com?subject=Website%20preview" method="post" enctype="text/plain" data-to="luke@cleanwebstudio.com" aria-describedby="form-help">
+      <div class="row2">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
+        <div class="field"><label for="business">Business name</label><input id="business" name="business" type="text" autocomplete="organization" required maxlength="120"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="place">Town and country</label><input id="place" name="place" type="text" autocomplete="address-level2" required maxlength="120" placeholder="e.g. Sliema, Malta"></div>
+        <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      </div>
+      <div class="field"><label for="site">Current website or social page <span class="opt">(optional)</span></label><input id="site" name="site" type="text" inputmode="url" maxlength="200"></div>
+      <div class="field"><label for="message">Anything I should know? <span class="opt">(optional)</span></label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+      <div class="check"><input id="consent" name="consent" type="checkbox" required><label for="consent">I agree that Clean Web Studio may use these details to reply to me and make my preview, as explained in the <a href="privacy.html">privacy policy</a>.</label></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="btn" type="submit">Send my request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-note" id="form-help">This opens your email app with your message ready. Nothing is sent until you press Send there, and this website doesn't store anything you type.</p>
+      <p class="form-note" id="form-done" hidden>Your email app should now be open. If it didn't open, email me at <a href="mailto:luke@cleanwebstudio.com">luke@cleanwebstudio.com</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Clean Web Studio, home"><svg viewBox="0 0 46 46" aria-hidden="true" focusable="false"><rect x="2" y="5" width="42" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="2" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="3.5"/><circle cx="10" cy="10.5" r="3" fill="#8ec5ff" stroke="currentColor" stroke-width="1.2"/></svg><span><b>clean</b>web studio</span></a>
+        <p>Websites for small businesses in the United States and Malta. You see your website before you pay.</p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:luke@cleanwebstudio.com">luke@cleanwebstudio.com</a></li>
+          <li>Based in Malta</li>
+          <li>All conversations by email</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Policies</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="refunds.html">Refund policy</a></li>
+          <li><a href="cookies.html">Cookie policy</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Clean Web Studio · Luke Peyre</span>
+      <span>No cookies. No tracking.</span>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

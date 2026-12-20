@@ -3,336 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Willow &amp; Fern Florist | Florist in Austin</title>
-<meta name="description" content="We bring nature&#x27;s finest blooms to your doorstep with artful arrangements crafted daily.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --paper:#f6f8f4;--paper-2:#e4ece0;--card:#ffffff;--ink:#14261c;--muted:#56685c;--line:#d9e3d4;--dark:#143324;--accent:#16a34a;--accent-2:#86efac;--on-accent:#ffffff;--accent-text:#15803d;--font-head:'Cormorant Garamond', serif;--font-body:'Jost', sans-serif;--head-weight:600;--head-case:none;--head-track:-.01em;
-  --radius: 18px;
-  --ease: cubic-bezier(.2,.7,.2,1);
-  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.18);
-}
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-case); letter-spacing: var(--head-track); line-height: 1.05; }
-.wrap { width: min(1180px, 90vw); margin: 0 auto; }
-.icon { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-
-/* preview ribbon */
-.ribbon { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60; background: rgba(17,17,17,.92); color: #f2f2f2; font: 500 13px/1.4 system-ui, sans-serif; padding: 10px 14px 10px 18px; border-radius: 999px; display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); backdrop-filter: blur(8px); max-width: calc(100vw - 24px); }
-.ribbon b { color: #fff; }
-.ribbon button { background: rgba(255,255,255,.14); border: 0; color: #fff; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 14px; flex: none; }
-
-/* nav */
-nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s, box-shadow .4s, padding .4s; padding: 22px 0; }
-nav.solid { background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(0,0,0,.06); padding: 12px 0; }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-case); letter-spacing: var(--head-track); font-size: 24px; color: #fff; transition: color .4s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-nav.solid .brand { color: var(--ink); }
-.links { display: flex; gap: 30px; align-items: center; }
-.links a.l { color: rgba(255,255,255,.85); font-weight: 500; font-size: 15px; position: relative; transition: color .3s; }
-nav.solid .links a.l { color: var(--ink); }
-.links a.l::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
-.links a.l:hover::after { transform: scaleX(1); }
-
-.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; padding: 15px 28px; border-radius: 999px; transition: transform .3s var(--ease), box-shadow .3s; position: relative; overflow: hidden; white-space: nowrap; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
-.btn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s var(--ease); }
-.btn:hover::before { transform: translateX(120%); }
-.btn.ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); }
-.btn.small { padding: 11px 20px; font-size: 15px; }
-
-/* hero */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--dark); padding: 140px 0 70px; }
-.hero-media { position: absolute; inset: -4%; background-size: cover; background-position: center; animation: kenburns 24s ease-in-out infinite alternate; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.15) 35%, rgba(0,0,0,.75) 100%), linear-gradient(90deg, rgba(0,0,0,.55), transparent 70%); }
-@keyframes kenburns { from { transform: scale(1) translate(0,0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
-.blobs { position: absolute; inset: 0; filter: blur(70px) saturate(1.3); opacity: .9; }
-.blobs span { position: absolute; width: 55vw; height: 55vw; border-radius: 50%; animation: drift 18s ease-in-out infinite alternate; }
-.blobs span:nth-child(1) { background: var(--accent); top: -20%; left: -10%; }
-.blobs span:nth-child(2) { background: var(--accent-2); bottom: -30%; right: -15%; animation-duration: 22s; }
-.blobs span:nth-child(3) { background: color-mix(in srgb, var(--accent) 40%, #fff); top: 30%; left: 40%; width: 30vw; height: 30vw; opacity: .5; animation-duration: 14s; }
-@keyframes drift { to { transform: translate(8vw, 6vh) scale(1.15); } }
-.grain { position: absolute; inset: 0; opacity: .08; background-image: radial-gradient(rgba(255,255,255,.8) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
-.hero .wrap { position: relative; z-index: 2; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-.hero h1 { font-size: clamp(46px, 8.2vw, 112px); margin: 26px 0 22px; max-width: 13ch; }
-.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; }
-.hero h1 .w > span { display: inline-block; transform: translateY(110%); animation: rise 1s var(--ease) forwards; animation-delay: calc(.25s + var(--i) * .08s); }
-@keyframes rise { to { transform: none; } }
-.hero p.tag { font-size: clamp(18px, 2vw, 22px); max-width: 34em; color: rgba(255,255,255,.88); }
-.fade-up { opacity: 0; transform: translateY(24px); animation: fadeup 1s var(--ease) forwards; }
-@keyframes fadeup { to { opacity: 1; transform: none; } }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 64px; max-width: 900px; }
-.fact { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(10px); font-size: 15px; }
-.fact .icon { font-size: 22px; color: var(--accent); }
-.fact small { display: block; color: rgba(255,255,255,.65); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-.scroll-cue { position: absolute; right: 5vw; bottom: 70px; z-index: 2; width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.5); border-radius: 14px; }
-.scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s infinite; }
-@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-
-/* marquee */
-.marquee { background: var(--accent); color: var(--on-accent); overflow: hidden; padding: 18px 0; }
-.marquee .track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.marquee span { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-case); font-size: 22px; padding: 0 28px; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
-.marquee span::after { content: "\2726"; font-size: 16px; opacity: .7; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
-.kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-text); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
-.kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
-h2 { font-size: clamp(36px, 5vw, 64px); max-width: 16ch; }
-.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 56px; }
-.intro p { max-width: 30em; color: var(--muted); font-size: 18px; }
-
-/* services */
-.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-.svc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 30px; position: relative; overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s, border-color .45s; }
-.svc:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-.svc::after { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -90px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); opacity: 0; transition: opacity .45s; }
-.svc:hover::after { opacity: 1; }
-.svc .ic { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); margin-bottom: 26px; transition: transform .45s var(--ease), background .45s, color .45s; }
-.svc:hover .ic { transform: rotate(-8deg) scale(1.08); background: var(--accent); color: var(--on-accent); }
-.svc h3 { font-size: 26px; margin-bottom: 10px; }
-.svc p { color: var(--muted); }
-.svc .num { position: absolute; right: 26px; top: 26px; font-family: var(--font-head); font-size: 15px; color: var(--muted); opacity: .6; }
-
-/* about */
-.alt { background: var(--paper-2); }
-.about { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
-.frame { position: relative; }
-.frame .img { aspect-ratio: 4/5; border-radius: var(--radius); background-size: cover; background-position: center; box-shadow: var(--shadow); position: relative; z-index: 1; }
-.frame::before { content: ""; position: absolute; inset: 28px -28px -28px 28px; border: 2px solid var(--accent); border-radius: var(--radius); }
-.frame .badge { position: absolute; z-index: 2; left: -24px; bottom: 40px; background: var(--card); color: var(--ink); padding: 18px 22px; border-radius: 16px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; font-weight: 600; animation: float 5s ease-in-out infinite; }
-.frame .badge .icon { font-size: 28px; color: var(--accent-text); }
-.frame .badge small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
-@keyframes float { 50% { transform: translateY(-10px); } }
-.art { aspect-ratio: 4/5; border-radius: var(--radius); background: var(--dark); display: grid; place-items: center; overflow: hidden; position: relative; z-index: 1; color: var(--accent); }
-.art .icon { font-size: 160px; stroke-width: 1; opacity: .9; position: relative; z-index: 1; }
-.about p.body { color: var(--muted); font-size: 18px; margin: 22px 0 8px; }
-.why { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; margin-top: 36px; }
-.why > div { display: flex; gap: 14px; }
-.why .chk { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 16px; margin-top: 2px; }
-.why b { display: block; font-size: 17px; }
-.why span { color: var(--muted); font-size: 15px; }
-
-/* steps */
-.dark { background: var(--dark); color: #fff; }
-.dark .intro p, .dark .step p { color: rgba(255,255,255,.7); }
-.dark .kicker { color: var(--accent); }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; position: relative; counter-reset: s; }
-.steps::before { content: ""; position: absolute; top: 34px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: .5; }
-.step { position: relative; }
-.step .n { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--dark); border: 2px solid var(--accent); color: var(--accent); font-family: var(--font-head); font-size: 26px; font-weight: 700; margin-bottom: 26px; position: relative; }
-.step h3 { font-size: 26px; margin-bottom: 10px; }
-
-/* gallery */
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px; gap: 16px; }
-.gallery figure { margin: 0; border-radius: var(--radius); overflow: hidden; position: relative; }
-.gallery figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-.gallery figure:nth-child(4) { grid-column: span 2; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; }
-.gallery figure:hover img { transform: scale(1.08); }
-.gallery figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(0,0,0,.35)); opacity: 0; transition: opacity .5s; }
-.gallery figure:hover::after { opacity: 1; }
-
-/* cta */
-.cta { background: var(--accent); color: var(--on-accent); overflow: hidden; text-align: center; }
-.cta::before, .cta::after { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 1px solid currentColor; opacity: .18; animation: spin 40s linear infinite; }
-.cta::before { left: -200px; top: -260px; }
-.cta::after { right: -220px; bottom: -280px; width: 640px; height: 640px; }
-@keyframes spin { to { transform: rotate(360deg) scale(1.05); } }
-.cta h2 { margin: 0 auto 18px; max-width: 18ch; font-size: clamp(40px, 6vw, 80px); }
-.cta p { font-size: 20px; opacity: .85; max-width: 32em; margin: 0 auto 36px; }
-.cta .btn { background: var(--dark); color: #fff; }
-
-/* contact */
-.contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: stretch; }
-.cards { display: grid; gap: 14px; align-content: start; }
-.card { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s; }
-a.card:hover { transform: translateX(6px); box-shadow: var(--shadow); }
-.card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); flex: none; }
-.card small { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; color: var(--muted); font-weight: 600; }
-.card b { font-size: 18px; word-break: break-word; }
-.hours { list-style: none; padding: 0; margin-top: 4px; }
-.hours li { font-weight: 600; }
-.map { border-radius: var(--radius); overflow: hidden; min-height: 420px; border: 1px solid var(--line); box-shadow: var(--shadow); }
-.map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; filter: saturate(.85); }
-
-footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 60px 0 110px; font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: flex-end; }
-footer .brand { color: #fff; font-size: 30px; }
-
-.fab { position: fixed; right: 18px; bottom: 84px; z-index: 55; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: none; place-items: center; font-size: 26px; box-shadow: 0 10px 30px -6px color-mix(in srgb, var(--accent) 80%, transparent); animation: ring 3s infinite; }
-@keyframes ring { 0%, 100% { transform: none; } 4% { transform: rotate(-14deg); } 8% { transform: rotate(12deg); } 12% { transform: rotate(-8deg); } 16% { transform: none; } }
-
-/* scroll reveal */
-.reveal { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
-.anim .reveal:not(.in) { opacity: 0; transform: translateY(24px); }
-.frame .img { transition: clip-path 1s var(--ease) .1s; }
-.anim .frame:not(.in) .img { clip-path: inset(0 0 100% 0); }
-
-/* booking + menu */
-.book { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; box-shadow: var(--shadow); }
-.book label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.book input, .book select { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-transform: none; letter-spacing: 0; }
-.book .full { grid-column: 1 / -1; }
-.book .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
-.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 56px; }
-.menu .item { padding: 20px 0; border-bottom: 1px dashed var(--line); }
-.menu .item b { font-family: var(--font-head); font-size: 24px; display: block; margin-bottom: 4px; }
-.menu .item span { color: var(--muted); }
-.menu-note { margin-top: 28px; color: var(--muted); font-size: 14px; }
-@media (max-width: 900px) { .book, .menu { grid-template-columns: 1fr; } }
-
-@media (max-width: 900px) {
-  .links a.l { display: none; }
-  .about, .contact { grid-template-columns: 1fr; }
-  .frame { max-width: 480px; }
-  .steps { grid-template-columns: 1fr; }
-  .steps::before { display: none; }
-  .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
-  .why { grid-template-columns: 1fr; }
-  .scroll-cue { display: none; }
-  .fab { display: grid; bottom: 76px; }
-  .ribbon { left: 10px; right: 10px; bottom: 10px; transform: none; border-radius: 14px; font-size: 12px; padding: 8px 10px 8px 14px; justify-content: space-between; max-width: none; }
-  footer { padding-bottom: 90px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal, .anim .reveal:not(.in), .fade-up, .hero h1 .w > span { opacity: 1; transform: none; }
-  .frame .img, .anim .frame:not(.in) .img { clip-path: none; }
-}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex">
+<title>Willow & Fern · Florist in Austin (sample website)</title>
+<meta name="description" content="Example website by Clean Web Studio for a made-up florist.">
+<link rel="stylesheet" href="css/sample.css">
+<script src="js/sample.js" defer></script>
 </head>
-<body>
-
-<div class="ribbon" id="ribbon"><span><b>Sample design</b> for a made-up business by <a style="color:#fff" href="../">Clean Web Studio</a></span></div>
-
-<nav id="nav">
-  <div class="wrap">
-    <a href="#top" class="brand">Willow &amp; Fern Florist</a>
-    <div class="links">
-      <a class="l" href="#services">Services</a>
-      <a class="l" href="#about">About</a>
-      <a class="l" href="#gallery">Gallery</a>
-      
-      <a class="l" href="#contact">Contact</a>
-      <a class="btn small" href="tel:5550142200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call now</a>
-    </div>
+<body class="florist">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="in">
+    <a class="brand" href="#top">Willow & Fern</a>
+    <nav aria-label="Main"><ul id="links">
+      <li><a href="#menu">Flowers</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#order">Order</a></li>
+    </ul></nav>
+    <a class="b call" href="tel:+15550145600" aria-label="Call Willow & Fern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
+    <button class="burger" type="button" aria-controls="links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr">Menu</span></button>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-media" style="background-image:url(&quot;https://images.unsplash.com/photo-1639696194673-67b86204b885?ixid=M3wxMTU2MDgyfDB8MXxzZWFyY2h8MXx8ZmxvcmlzdCUyMGZsb3dlcnMlMjBzaG9wfGVufDF8MHx8fDE3OTcxODI4MzB8MA&amp;ixlib=rb-4.1.0&amp;w=2000&amp;q=80&amp;fm=jpg&amp;fit=max&quot;)"></div>
-  <div class="wrap">
-    <span class="eyebrow fade-up" style="animation-delay:.1s"><span class="dot"></span>Artisanal floral design in Austin</span>
-    <h1><span class="w"><span style="--i:0">Breathtaking</span></span> <span class="w"><span style="--i:1">arrangements</span></span> <span class="w"><span style="--i:2">for</span></span> <span class="w"><span style="--i:3">every</span></span> <span class="w"><span style="--i:4">occasion</span></span></h1>
-    <p class="tag fade-up" style="animation-delay:.9s">We bring nature&#x27;s finest blooms to your doorstep with artful arrangements crafted daily.</p>
-    <div class="actions fade-up" style="animation-delay:1.05s"><a class="btn" href="tel:5550142200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (555) 014-2200</a><a class="btn ghost" href="#services">Our services</a></div>
-    <div class="facts fade-up" style="animation-delay:1.25s"><div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><small>Serving</small>Austin</div></div><div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><small>Call us</small>(555) 014-2200</div></div><div class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><small>Hours</small>Mon–Fri 08:00–18:00</div></div></div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="track"><span>Custom Bouquets</span><span>Event Florals</span><span>Daily Delivery</span><span>Sympathy Tributes</span><span>Subscription Service</span><span>Potted Plants</span><span>Custom Bouquets</span><span>Event Florals</span><span>Daily Delivery</span><span>Sympathy Tributes</span><span>Subscription Service</span><span>Potted Plants</span></div></div>
-
-<section id="services">
-  <div class="wrap">
-    <div class="intro">
-      <div class="reveal"><div class="kicker">What we do</div><h2>Our Floral Services</h2></div>
-      <p class="reveal" style="--d:1">Explore our handcrafted floral offerings designed to elevate your space or event.</p>
-    </div>
-    <div class="services"><div class="svc reveal" style="--d:0"><span class="num">01</span><div class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></div><h3>Custom Bouquets</h3><p>Hand-tied bouquets custom designed for any special moment or everyday joy.</p></div><div class="svc reveal" style="--d:1"><span class="num">02</span><div class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/></svg></div><h3>Event Florals</h3><p>Stunning floral styling and arrangements for weddings, parties, and corporate gatherings.</p></div><div class="svc reveal" style="--d:2"><span class="num">03</span><div class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div><h3>Daily Delivery</h3><p>Fresh floral delivery straight to your recipient across the local area.</p></div><div class="svc reveal" style="--d:0"><span class="num">04</span><div class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><h3>Sympathy Tributes</h3><p>Thoughtful and respectful floral arrangements to honor loved ones.</p></div><div class="svc reveal" style="--d:1"><span class="num">05</span><div class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></div><h3>Subscription Service</h3><p>Regular deliveries of fresh seasonal flowers to keep your home or office vibrant.</p></div><div class="svc reveal" style="--d:2"><span class="num">06</span><div class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><h3>Potted Plants</h3><p>A curated selection of lush green plants and succulents for plant lovers.</p></div></div>
+<main id="main">
+<section class="hero" id="top">
+  <img class="hero-img" src="img/florist-hero.webp" alt="Flower shop interior full of colourful bouquets" width="1400" height="933" fetchpriority="high">
+  <div class="in">
+    <p class="kick">Florist & flower studio · Austin</p>
+    <h1>Flowers arranged <em>by hand,</em> delivered with care.</h1>
+    <p class="sub">Seasonal bouquets, wedding flowers and plants from our little shop on Elm Row. Same-day delivery across Austin when you order by noon.</p>
+    <div class="btns"><a class="b" href="#order">Order a bouquet<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b ghost" href="#menu">See bouquets</a></div>
   </div>
 </section>
 
-<section class="alt" id="about">
-  <div class="wrap about">
-    <div class="frame reveal">
-      <div class="img" style="background-image:url(&quot;https://images.unsplash.com/photo-1792775673042-ba0a45d32959?ixid=M3wxMTU2MDgyfDB8MXxzZWFyY2h8MzB8fGZsb3Jpc3QlMjBmbG93ZXJzJTIwc2hvcHxlbnwxfDB8fHwxNzk3MTgyODMwfDA&amp;ixlib=rb-4.1.0&amp;w=2000&amp;q=80&amp;fm=jpg&amp;fit=max&quot;)"></div>
-      <div class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><div>Proudly local<small>Serving Austin</small></div></div>
-    </div>
+<div class="facts">
+  <div class="in">
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Open today</b><span data-hours>9:00 – 16:00</span></span></p>
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>58 Elm Row</b>Austin, Texas</span></p>
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b><a href="tel:+15550145600">(555) 014-5600</a></b>Call or text</span></p>
+  </div>
+</div>
+
+<section class="sec" id="menu">
+  <div class="in">
+    <div class="head"><h2>Bouquets & more</h2><p>Every bouquet is made to order with the best flowers of the week.</p></div>
+    <ul class="items"><li><div><h3>Seasonal hand-tied</h3><p>Florist's choice, wrapped in paper.</p></div><b>from $45</b></li><li><div><h3>Roses by the dozen</h3><p>Red, blush or white.</p></div><b>$65</b></li><li><div><h3>Vase arrangement</h3><p>Ready to display, vase included.</p></div><b>from $70</b></li><li><div><h3>Potted plants</h3><p>Easy-care plants with a pot.</p></div><b>from $28</b></li><li><div><h3>Sympathy flowers</h3><p>Wreaths and arrangements.</p></div><b>from $85</b></li><li><div><h3>Weddings & events</h3><p>Free consultation.</p></div><b>on request</b></li></ul>
+  </div>
+</section>
+
+<section class="gallery" aria-label="Photos"><img src="img/florist-1.webp" width="800" height="533" alt="White shopfront with flowers by the door" loading="lazy" decoding="async"><img src="img/florist-2.webp" width="800" height="533" alt="Buckets of fresh flowers at the shop entrance" loading="lazy" decoding="async"><img src="img/florist-3.webp" width="800" height="533" alt="Corner flower shop with plants outside" loading="lazy" decoding="async"></section>
+
+<section class="sec alt" id="about">
+  <div class="in two">
+    <div><h2>About Willow & Fern</h2><p class="lead">Willow & Fern is a small flower studio run by two florists who love loose, natural arrangements. Pop in to choose your own stems, or tell us the occasion and we'll do the rest.</p></div>
+    <ul class="why"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h3>Same-day delivery</h3><p>Order by noon for delivery across Austin the same day.</p></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h3>Seasonal flowers</h3><p>We buy fresh each week, so bouquets last longer.</p></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h3>A note with every order</h3><p>Add a handwritten card message for free.</p></div></li></ul>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="in two">
     <div>
-      <div class="kicker reveal">About us</div>
-      <h2 class="reveal" style="--d:1">Rooted in Austin floral artistry</h2>
-      <p class="body reveal" style="--d:2">We are passionate about bringing the beauty of fresh flowers to our community. Every stem is carefully selected to ensure lasting quality and stunning presentation. We take pride in crafting meaningful designs that brighten your day.</p>
-      <div class="why"><div class="reveal" style="--d:0"><span class="chk"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Fresh Daily Blooms</b><span>Sourced daily to ensure vibrant colors and long-lasting freshness.</span></div></div><div class="reveal" style="--d:1"><span class="chk"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Artisanal Design</b><span>Every arrangement is thoughtfully composed by skilled floral designers.</span></div></div><div class="reveal" style="--d:2"><span class="chk"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Local Delivery</b><span>Prompt and careful delivery throughout the Austin area.</span></div></div><div class="reveal" style="--d:3"><span class="chk"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Personal Touch</b><span>Custom arrangements tailored specifically to your vision and needs.</span></div></div></div>
+      <h2>Visit us</h2>
+      <p class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>58 Elm Row<br>Austin, Texas</span></p>
+      <table class="hours"><caption class="sr">Opening hours</caption><tbody><tr><th scope="row">Mon – Fri</th><td>9:00 – 18:00</td></tr><tr><th scope="row">Sat</th><td>9:00 – 16:00</td></tr><tr><th scope="row">Sun</th><td>10:00 – 14:00</td></tr></tbody></table>
+      <div class="btns"><a class="b" href="tel:+15550145600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(555) 014-5600</a><a class="b ghost" href="mailto:flowers@willowfern.example"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></div>
+    </div>
+    <div class="map" role="img" aria-label="Map showing 58 Elm Row">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" class="m-bg"/><path class="m-park" d="M250 20h120v90H250z"/><path class="m-water" d="M0 230c80-30 160 10 240-10s120-10 160 0v80H0z"/><g class="m-road"><path d="M-10 90h420M-10 170h420M70-10v320M190-10v320M310-10v320"/></g><g class="m-road s"><path d="M-10 130h420M130-10v320M250-10v320"/></g></svg>
+      <span class="pinm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <span class="maplabel">58 Elm Row</span>
     </div>
   </div>
 </section>
 
-<section class="dark">
-  <div class="wrap">
-    <div class="intro">
-      <div class="reveal"><div class="kicker">How it works</div><h2>How We Create Your Flowers</h2></div>
+<section class="sec cta" id="order">
+  <div class="in two">
+    <div>
+      <h2>Send some flowers</h2>
+      <p class="lead">Send a message and we'll reply to confirm. Prefer to talk? Call <a href="tel:+15550145600">(555) 014-5600</a>.</p>
     </div>
-    <div class="steps"><div class="step reveal" style="--d:0"><div class="n">1</div><h3>Share Your Vision</h3><p>Tell us about the occasion, your preferred colors, and any specific floral preferences you have.</p></div><div class="step reveal" style="--d:1"><div class="n">2</div><h3>We Craft</h3><p>Our designers hand-select the freshest stems and artfully assemble your custom arrangement.</p></div><div class="step reveal" style="--d:2"><div class="n">3</div><h3>Enjoy or Gift</h3><p>Receive your fresh flowers for your home or have them delivered directly to someone special.</p></div></div>
+    <form id="order-form" novalidate>
+      <div class="r2"><label>Name<input name="name" autocomplete="name" required></label><label>Phone or email<input name="contact" autocomplete="email" required></label></div>
+      <label>Tell us about your order<textarea name="msg" rows="3" required></textarea></label>
+      <label class="ok"><input type="checkbox" name="consent" required><span>I agree that Willow & Fern may use these details to reply to me.</span></label>
+      <button class="b" type="submit">Send<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="note" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
+</main>
 
-<section class="alt" id="gallery"><div class="wrap"><div class="intro"><div class="reveal"><div class="kicker">Gallery</div><h2>Take a look</h2></div></div><div class="gallery"><figure class="reveal" style="--d:0"><img src="https://images.unsplash.com/photo-1781334589968-4cb038621837?ixid=M3wxMTU2MDgyfDB8MXxzZWFyY2h8MjJ8fGZsb3Jpc3QlMjBmbG93ZXJzJTIwc2hvcHxlbnwxfDB8fHwxNzk3MTgyODMwfDA&amp;ixlib=rb-4.1.0&amp;w=2000&amp;q=80&amp;fm=jpg&amp;fit=max" alt="Man in yellow jacket inside a bustling flower shop" loading="lazy"></figure><figure class="reveal" style="--d:1"><img src="https://images.unsplash.com/photo-1763275469575-02fcf89d95b8?ixid=M3wxMTU2MDgyfDB8MXxzZWFyY2h8MTd8fGZsb3Jpc3QlMjBmbG93ZXJzJTIwc2hvcHxlbnwxfDB8fHwxNzk3MTgyODMwfDA&amp;ixlib=rb-4.1.0&amp;w=2000&amp;q=80&amp;fm=jpg&amp;fit=max" alt="Man standing in a flower shop surrounded by bouquets" loading="lazy"></figure><figure class="reveal" style="--d:2"><img src="https://images.unsplash.com/photo-1768562936799-dfc3d079b704?ixid=M3wxMTU2MDgyfDB8MXxzZWFyY2h8MjB8fGZsb3Jpc3QlMjBmbG93ZXJzJTIwc2hvcHxlbnwxfDB8fHwxNzk3MTgyODMwfDA&amp;ixlib=rb-4.1.0&amp;w=2000&amp;q=80&amp;fm=jpg&amp;fit=max" alt="A small flower shop with plants outside" loading="lazy"></figure><figure class="reveal" style="--d:3"><img src="https://images.unsplash.com/photo-1760243875581-5254272fc17a?ixid=M3wxMTU2MDgyfDB8MXxzZWFyY2h8MTV8fGZsb3Jpc3QlMjBmbG93ZXJzJTIwc2hvcHxlbnwxfDB8fHwxNzk3MTgyODMwfDA&amp;ixlib=rb-4.1.0&amp;w=2000&amp;q=80&amp;fm=jpg&amp;fit=max" alt="Woman stands in doorway of flower shop" loading="lazy"></figure></div></div></section>
-
-
-
-<section class="cta">
-  <div class="wrap" style="position:relative;z-index:1">
-    <h2 class="reveal">Brighten Someone&#x27;s Day Today</h2>
-    <p class="reveal" style="--d:1">Contact us to order your custom floral arrangement or discuss your upcoming event.</p>
-    <div class="reveal" style="--d:2"><a class="btn" href="tel:5550142200"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (555) 014-2200</a></div>
+<footer class="foot">
+  <div class="in">
+    <div><b class="brand">Willow & Fern</b><p>Florist · 58 Elm Row, Austin, Texas</p></div>
+    <details class="legal"><summary>Privacy &amp; cookies</summary><p>This website uses no cookies and no tracking. Details you send with the form are used only to reply to you and are never sold or shared. To see or delete your details, email <a href="mailto:flowers@willowfern.example">flowers@willowfern.example</a>.</p></details>
   </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="intro">
-      <div class="reveal"><div class="kicker">Contact</div><h2>Get in touch</h2></div>
-      <p class="reveal" style="--d:1">Reach out to our shop during business hours to speak with our floral team.</p>
-    </div>
-    <div class="contact">
-      <div class="cards"><a class="card reveal" href="tel:5550142200"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>Phone</small><b>(555) 014-2200</b></div></a><a class="card reveal" style="--d:1" href="mailto:hello@example.com"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><div><small>Email</small><b>hello@example.com</b></div></a><a class="card reveal" style="--d:2" href="#" target="_blank" rel="noopener"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Visit us</small><b>1107 S Lamar Blvd, Austin</b></div></a><div class="card reveal" style="--d:3"><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><small>Opening hours</small><ul class="hours"><li>Mon–Fri 08:00–18:00</li><li>Sat 09:00–15:00</li></ul></div></div></div>
-      
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div><div class="brand">Willow &amp; Fern Florist</div><div style="margin-top:8px">Florist in Austin</div></div>
-    <div style="text-align:right">&copy; 2026 Willow &amp; Fern Florist<br>Photos by <a href="https://unsplash.com/@anammaltez?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">Ana Maltez</a>, <a href="https://unsplash.com/@eusuntvibes?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">Stefan Vibes</a>, <a href="https://unsplash.com/@high_riter?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">Bohdan Hyrovych</a>, <a href="https://unsplash.com/@mdrezajalali?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">mdreza jalali</a>, <a href="https://unsplash.com/@margaritab?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">Margarita B</a>, <a href="https://unsplash.com/@dokae?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">PJH</a> on <a href="https://unsplash.com/?utm_source=website_preview_bot&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></div>
-  </div>
+  <p class="made">Example website for a made-up business, designed by Clean Web Studio. Details and prices are for illustration.</p>
 </footer>
-
-<a class="fab" href="tel:5550142200" aria-label="Call"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-
-<script>
-(function () {
-  var nav = document.getElementById("nav");
-  function onScroll() { nav.classList.toggle("solid", window.scrollY > 60); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  // text is always visible; it only fades in when this script runs, and never stays hidden
-  var els = [].slice.call(document.querySelectorAll(".reveal"));
-  function check() {
-    var h = window.innerHeight * 1.15;
-    els = els.filter(function (el) { if (el.getBoundingClientRect().top < h) { el.classList.add("in"); return false; } return true; });
-  }
-  document.documentElement.classList.add("anim");
-  check();
-  window.addEventListener("scroll", check, { passive: true });
-  window.addEventListener("resize", check);
-  setTimeout(function () { els.forEach(function (el) { el.classList.add("in"); }); els = []; }, 5000);
-})();
-</script>
 </body>
 </html>

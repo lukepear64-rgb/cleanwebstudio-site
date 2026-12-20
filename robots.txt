@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /samples/
+Sitemap: https://cleanwebstudio.com/sitemap.xml
